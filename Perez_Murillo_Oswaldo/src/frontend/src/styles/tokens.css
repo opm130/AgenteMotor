@@ -1,0 +1,46 @@
+/* styles/tokens.css
+ *
+ * Tema claro con colores de estado vivos y saturados — la cartera de
+ * María se revisa en oficina con luz de día, no en un cuarto oscuro.
+ * Los tonos de estado siguen escalando en intensidad según qué tan cerca
+ * está una póliza de perderse para siempre, pero ahora son francamente
+ * vivos en vez de apagados.
+ *
+ * Tipografía: stacks de sistema (sin dependencias externas, para que el
+ * proyecto corra igual con o sin acceso a internet). El stack "mono" se
+ * usa deliberadamente en los contadores de días: le da una lectura de
+ * instrumento de precisión, no de texto decorativo.
+ */
+
+:root {
+  /* Color */
+  --color-ink: #f4f6f8;
+  --color-surface: #ffffff;
+  --color-surface-raised: #eef1f5;
+  --color-border: #dfe3e9;
+  --color-text: #1a2230;
+  --color-text-muted: #5b6472;
+
+  --color-vigente: #16a34a;
+  --color-vigente-bg: rgba(22, 163, 74, 0.12);
+  --color-por-vencer: #f59e0b;
+  --color-por-vencer-bg: rgba(245, 158, 11, 0.14);
+  --color-recuperable: #dc2626;
+  --color-recuperable-bg: rgba(220, 38, 38, 0.13);
+  --color-perdida: #6b7280;
+  --color-perdida-bg: rgba(107, 114, 128, 0.13);
+
+  /* Tipografía */
+  --font-display: "Helvetica Neue", Arial, "Segoe UI", sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Consolas, monospace;
+
+  /* Layout */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+}

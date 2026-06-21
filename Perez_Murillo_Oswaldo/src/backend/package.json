@@ -1,0 +1,20 @@
+{
+  "name": "agentemotor-backend",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js",
+    "init-db": "node src/db/init.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.1",
+    "node-sqlite3-wasm": "^0.8.58"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.1"
+  },
+  "_engines": "Requiere Node.js >= 22 por el uso de node:sqlite (built-in, sin dependencias externas)"
+}

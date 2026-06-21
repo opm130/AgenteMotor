@@ -1,0 +1,264 @@
+/* styles/dashboard.css */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ink);
+  color: var(--color-text);
+  font-family: var(--font-body);
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-vigente);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.dashboard {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4) var(--space-5);
+}
+
+.dashboard__header h1 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.dashboard__subtitle {
+  color: var(--color-text-muted);
+  margin: var(--space-1) 0 var(--space-4) 0;
+}
+
+.dashboard__loading,
+.dashboard__error {
+  color: var(--color-text-muted);
+  padding: var(--space-5);
+  text-align: center;
+}
+
+/* Tarjetas de resumen */
+
+.dashboard__summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+@media (max-width: 720px) {
+  .dashboard__summary {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.summary-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-left: 4px solid var(--color-text-muted);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  color: inherit;
+  width: 100%;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(20, 30, 45, 0.08);
+}
+
+.summary-card[data-tone="vigente"] { border-left-color: var(--color-vigente); }
+.summary-card[data-tone="por_vencer"] { border-left-color: var(--color-por-vencer); }
+.summary-card[data-tone="recuperable"] { border-left-color: var(--color-recuperable); }
+.summary-card[data-tone="perdida"] { border-left-color: var(--color-perdida); }
+
+.summary-card[data-tone="vigente"][data-active="true"] { background: var(--color-vigente-bg); box-shadow: 0 0 0 2px var(--color-vigente); }
+.summary-card[data-tone="por_vencer"][data-active="true"] { background: var(--color-por-vencer-bg); box-shadow: 0 0 0 2px var(--color-por-vencer); }
+.summary-card[data-tone="recuperable"][data-active="true"] { background: var(--color-recuperable-bg); box-shadow: 0 0 0 2px var(--color-recuperable); }
+.summary-card[data-tone="perdida"][data-active="true"] { background: var(--color-perdida-bg); box-shadow: 0 0 0 2px var(--color-perdida); }
+
+.summary-card__count {
+  font-family: var(--font-mono);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.summary-card__label {
+  margin-top: var(--space-2);
+  font-size: 14px;
+  color: var(--color-text);
+}
+
+.summary-card__hint {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  margin-top: var(--space-1);
+}
+
+/* Botón para volver a la vista por defecto cuando hay un filtro activo */
+
+.dashboard__clear-filter {
+  background: none;
+  border: none;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: var(--space-3);
+  text-decoration: underline;
+}
+
+.dashboard__clear-filter:hover {
+  color: var(--color-text);
+}
+
+/* Tabla */
+
+.policy-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.policy-table th {
+  text-align: left;
+  color: var(--color-text-muted);
+  font-weight: 500;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: var(--space-2) var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.policy-row td {
+  padding: var(--space-2) var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.policy-row__client {
+  font-weight: 600;
+}
+
+.policy-row__phone {
+  color: var(--color-text-muted);
+  font-size: 12px;
+}
+
+.policy-row__gauge-cell {
+  min-width: 180px;
+}
+
+.policy-row__checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.policy-row[data-declinada="true"] {
+  opacity: 0.55;
+}
+
+.policy-table__empty {
+  color: var(--color-text-muted);
+  padding: var(--space-4) 0;
+}
+
+/* Badge de estado */
+
+.status-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-badge[data-tone="vigente"] { background: var(--color-vigente-bg); color: var(--color-vigente); }
+.status-badge[data-tone="por_vencer"] { background: var(--color-por-vencer-bg); color: var(--color-por-vencer); }
+.status-badge[data-tone="recuperable"] { background: var(--color-recuperable-bg); color: var(--color-recuperable); }
+.status-badge[data-tone="perdida"] { background: var(--color-perdida-bg); color: var(--color-perdida); }
+
+/* Gauge de urgencia (elemento firma) */
+
+.urgency-gauge {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.urgency-gauge__track {
+  width: 100%;
+  height: 6px;
+  background: var(--color-surface-raised);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.urgency-gauge__fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.urgency-gauge[data-tone="por_vencer"] .urgency-gauge__fill { background: var(--color-por-vencer); }
+.urgency-gauge[data-tone="recuperable"] .urgency-gauge__fill { background: var(--color-recuperable); }
+
+.urgency-gauge__label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+/* Registro de pólizas perdidas */
+
+.lost-log {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.lost-log__item {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+}
+
+.lost-log__client {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.lost-log__empty {
+  color: var(--color-vigente);
+  padding: var(--space-4) 0;
+}

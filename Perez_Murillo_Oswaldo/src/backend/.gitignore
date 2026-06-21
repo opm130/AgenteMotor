@@ -1,0 +1,5 @@
+node_modules/
+agentemotor.db
+agentemotor.db-wal
+agentemotor.db-shm
+*.db.lock/
